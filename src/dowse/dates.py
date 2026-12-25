@@ -77,7 +77,7 @@ def taken(value: str | None) -> float | None:
     """A photo's EXIF time, shared by inferred and manual date filters."""
     try:
         return datetime.strptime(value[:19], "%Y:%m:%d %H:%M:%S").timestamp() if value else None
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, OSError, OverflowError):
         return None
 
 

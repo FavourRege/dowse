@@ -144,7 +144,7 @@
       controller = request;
       timer = window.setTimeout(async () => {
         try {
-          const result = await api.search(text, kinds, within, request.signal, 40, { date, ignoredFilters });
+          const result = await api.search(text, kinds, within, request.signal, 500, { date, ignoredFilters });
           if (request.signal.aborted) return;
           answer = result;
           clear = hasClearMatch(result) && result.hits.some(h => paths.has(h.path) && h.strong);

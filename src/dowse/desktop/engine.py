@@ -109,7 +109,7 @@ class SearchEngine:
                 raise RuntimeError("The previous query model is still closing. Try changing models again shortly.")
 
     def search(self, query: str, kinds: frozenset[Kind] = frozenset(), within: str | list[str] | None = None,
-               limit: int = 60, *, ignored_filters: list[str] | None = None, date_range: dict | None = None) -> Answer:
+               limit: int = 500, *, ignored_filters: list[str] | None = None, date_range: dict | None = None) -> Answer:
         started = time.perf_counter()
         ignored = [] if ignored_filters is None else ignored_filters
         span, filters = search_controls.resolve(query, kinds, within, ignored, date_range)
@@ -141,7 +141,7 @@ class SearchEngine:
                       span.label if span else None, filters)
 
     def like(self, path: str, loc: float | None = None, kinds: frozenset[Kind] = frozenset(),
-             within: str | list[str] | None = None, limit: int = 60, *, date_range: dict | None = None,
+             within: str | list[str] | None = None, limit: int = 500, *, date_range: dict | None = None,
              key: tuple | None = None) -> Answer:
         """More like this: the files nearest to a file of the index (from its own vectors), to a place in it (`loc`: a
         page, a passage, seconds), or to a file the index doesn't hold, read for this (`key` names its content when

@@ -384,7 +384,7 @@ class Searcher:
             out[start:start + BLOCK] = self.matrix[start:start + BLOCK].astype(np.float32) @ query
         return out
 
-    def search(self, text: str, vector: np.ndarray | None, kinds: set[Kind] | None = None, limit: int = 20,
+    def search(self, text: str, vector: np.ndarray | None, kinds: set[Kind] | None = None, limit: int = 500,
                exclude: set[str] | None = None, prefix_last: bool = False, z_gate: float | None = None,
                within: str | list[str] | None = None, now: float | None = None, *, infer_date: bool = True,
                infer_kinds: bool = True, date_span: dates.Span | None = None,
@@ -486,7 +486,7 @@ class Searcher:
             hits.append(hit)
         return hits
 
-    def like(self, example: np.ndarray, kinds: set[Kind] | None = None, limit: int = 20,
+    def like(self, example: np.ndarray, kinds: set[Kind] | None = None, limit: int = 500,
              exclude: set[str] | None = None, within: str | list[str] | None = None,
              date_span: dates.Span | None = None) -> list[Hit]:
         """More like this: the files nearest to `example` (vectors: a file's, a place in it, or a file read just for
@@ -548,8 +548,8 @@ class Searcher:
 
     def _words(self, terms: list[str], allowed, prefix_last: bool, row_z: np.ndarray,
                filtered: bool = False) -> dict[int, _Words]:
-        """Files holding the query's words: up to 100, ranked by BM25, with how well each holds them and where.
-        `filtered` (by kind or folder): every match is looked at, not the best 1,000, which might all be elsewhere.
+        """Files holding the query's words: up to 500, ranked by BM25, with how well each holds them and where.
+        `filtered` (by kind or folder): every match is looked at, not the best 5,000, which might all be elsewhere.
         Where: the segment holding the most of them together (the rarest counting most), and between equals the one
         closest in meaning. (BM25's first is often a passage that repeats one common word.)"""
         patterns = searchtext.fts_patterns(terms, prefix_last)
@@ -569,9 +569,9 @@ class Searcher:
             for file, segment in self.store.db.execute(
                     "SELECT s.file, s.id FROM fts JOIN segments s ON s.id = fts.rowid JOIN files f ON f.id = s.file "
                     "WHERE fts MATCH ? AND f.active = 1 " + ("AND s.kind = 'tag' " if tags_only else "") +
-                    "ORDER BY bm25(fts, 3.0, 1.0)" + ("" if filtered else " LIMIT 1000"),
+                    "ORDER BY bm25(fts, 3.0, 1.0)" + ("" if filtered else " LIMIT 5000"),
                     (" OR ".join(patterns),)):
-                if accepted >= 100:
+                if accepted >= 500:
                     break
                 if file not in words and allowed(file):
                     words[file] = _Words(len(words) + 1, segment)

@@ -63,7 +63,7 @@ export class Search {
   private lastRefresh = 0;
   private refreshController: AbortController | null = null;
 
-  constructor(private limit = 60) {}
+  constructor(private limit = 500) {}
 
   options: SearchOptions = $derived({ date: this.date, ignoredFilters: this.ignoredFilters });
   filters: SearchFilter[] = $derived(activeFilters(this.query, this.answer, this.kinds, this.within, this.options));

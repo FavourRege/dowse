@@ -204,13 +204,13 @@ export const api = {
   },
   state: () => call<AppState>("GET", "/api/state"),
   searchFolders: (signal?: AbortSignal) => call<{ folders: SearchFolder[] }>("GET", "/api/search/folders", undefined, signal),
-  search: (q: string, kinds: Kind[], within: string | string[] | null, signal?: AbortSignal, limit = 60, options?: SearchOptions,
+  search: (q: string, kinds: Kind[], within: string | string[] | null, signal?: AbortSignal, limit = 500, options?: SearchOptions,
            background = false) =>
     call<Answer>("POST", "/api/search", { q, kinds, within, limit, ...options }, signal, background),
   warm: () => call("POST", "/api/warm", {}),
   /** More like a file of the index (at a place in it: a page, a passage, seconds), or a file on disk. */
   similar: (path: string, loc: number | null, kinds: Kind[], within: string[], date: SearchOptions["date"],
-            signal?: AbortSignal, limit = 60, background = false) =>
+            signal?: AbortSignal, limit = 500, background = false) =>
     call<Answer>("POST", "/api/similar", { path, loc, kinds, within: within.length ? scopePaths(within) : null, date, limit },
                  signal, background),
   /** More like a file dropped on the window: sent whole (a copy of a file of the index stands for that file). */

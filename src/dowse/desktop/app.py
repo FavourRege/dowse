@@ -539,7 +539,7 @@ class App:
             try:
                 kinds = frozenset(Kind(k) for k in body.get("kinds", []))
                 answer = self.engine.search(body.get("q", ""), kinds, body.get("within"),
-                                            int(body.get("limit", 60)), ignored_filters=body.get("ignoredFilters"),
+                                            int(body.get("limit", 500)), ignored_filters=body.get("ignoredFilters"),
                                             date_range=body.get("date"))
             except ValueError as error:
                 raise Refused(400, str(error)) from error
@@ -610,7 +610,7 @@ class App:
             """Browse the whole searchable collection in bounded pages; recent remains a small context preview."""
             browsing = request.path == "/api/browse"
             try:
-                limit = min(max(int(request.query.get("limit", 80 if browsing else 40)), 1), 500 if browsing else 200)
+                limit = min(max(int(request.query.get("limit", 80 if browsing else 40)), 1), 500)
                 offset = int(request.query.get("offset", 0)) if browsing else 0
                 if offset < 0:
                     raise ValueError("Page offset cannot be negative")
@@ -1005,7 +1005,7 @@ class App:
         """More like `path` (or the place `loc` in it), as a search's answer, with what it's like (`like`)."""
         try:
             kinds = frozenset(Kind(k) for k in body.get("kinds") or [])
-            answer = self.engine.like(path, loc, kinds, body.get("within"), int(body.get("limit", 60)),
+            answer = self.engine.like(path, loc, kinds, body.get("within"), int(body.get("limit", 500)),
                                       date_range=body.get("date"), key=key)
         except ValueError as error:
             raise Refused(400, str(error)) from error

@@ -1,0 +1,30 @@
+[35mscripts/benchmark.py[m[36m:[m[32m140[m[36m:[m        [1;31msearcher.search[m(QUERIES[0], first_vector, limit=60)
+[35mscripts/benchmark.py[m[36m:[m[32m143[m[36m:[m            [1;31msearcher.search[m(query, embedder.query(for_meaning(query)), limit=60)
+[35mscripts/benchmark.py[m[36m:[m[32m150[m[36m:[m                [1;31msearcher.search[m(query, vector, limit=60)
+[35mscripts/ranking_experiment.py[m[36m:[m[32m155[m[36m:[m                hits = [1;31msearcher.search[m(query["q"], vector, limit=10, **({"now": now} if timed else {}))
+[35msrc/dowse/cli.py[m[36m:[m[32m303[m[36m:[m        hits = [1;31msearcher.search[m(args.query, vector, kinds=kinds, limit=args.limit)
+[35msrc/dowse/cli.py[m[36m:[m[32m349[m[36m:[m    hits = [1;31msearcher.search[m("", vector, kinds=kinds, limit=args.limit, exclude={path}, z_gate=float("-inf"))
+[35msrc/dowse/cli.py[m[36m:[m[32m375[m[36m:[m            hits = [1;31msearcher.search[m(query["q"], embedder.query(for_meaning(query["q"])), limit=10)
+[35msrc/dowse/desktop/engine.py[m[36m:[m[32m132[m[36m:[m            hits = [1;31msearcher.search[m(query, vector, kinds=set(kinds) or None, limit=limit, prefix_last=True,
+[35mtests/test_index.py[m[36m:[m[32m88[m[36m:[m    hits = [1;31msearcher.search[m("", unit(7))
+[35mtests/test_index.py[m[36m:[m[32m91[m[36m:[m    hits = [1;31msearcher.search[m("INV-2026-0042", None)
+[35mtests/test_index.py[m[36m:[m[32m94[m[36m:[m    assert all(h.kind is Kind.DOC for h in [1;31msearcher.search[m("banana", unit(7), kinds={Kind.DOC}))
+[35mtests/test_multi_folders.py[m[36m:[m[32m85[m[36m:[m    expected = [1;31msearcher.search[m("banana", None)
+[35mtests/test_multi_folders.py[m[36m:[m[32m86[m[36m:[m    union = [1;31msearcher.search[m("banana", None, within=[str(root / "notes"), str(Path(named).parent)])
+[35mtests/test_music_tags.py[m[36m:[m[32m168[m[36m:[m    assert [1;31msearcher.search[m("project release", None)[0].path == document
+[35mtests/test_music_tags.py[m[36m:[m[32m169[m[36m:[m    assert all(hit.kind is Kind.DOC for hit in [1;31msearcher.search[m("project", None, kinds={Kind.DOC}))
+[35mtests/test_query.py[m[36m:[m[32m141[m[36m:[m    names = [os.path.basename(h.path) for h in [1;31msearcher.search[m("photos from last summer", unit(7), now=NOW)]
+[35mtests/test_query.py[m[36m:[m[32m143[m[36m:[m    names = [os.path.basename(h.path) for h in [1;31msearcher.search[m("photos taken in 2025", unit(7), now=NOW)]
+[35mtests/test_query.py[m[36m:[m[32m145[m[36m:[m    assert {h.kind for h in [1;31msearcher.search[m("photos of sunflowers", unit(7))} <= {Kind.IMAGE}
+[35mtests/test_query.py[m[36m:[m[32m146[m[36m:[m    assert [1;31msearcher.search[m("sunflowers from last summer", None, now=NOW) == []   # the note is from today
+[35mtests/test_query.py[m[36m:[m[32m156[m[36m:[m    assert os.path.basename([1;31msearcher.search[m("sherlok", None)[0].path) == "sherlock holmes.txt"
+[35mtests/test_query.py[m[36m:[m[32m157[m[36m:[m    assert [1;31msearcher.search[m("giraffe", None) == []   # no name near it: nothing
+[35mtests/test_query.py[m[36m:[m[32m204[m[36m:[m    hits = [1;31msearcher.search[m("", giraffe)
+[35mtests/test_query.py[m[36m:[m[32m208[m[36m:[m    hits = [1;31msearcher.search[m("", giraffe)
+[35mtests/test_query.py[m[36m:[m[32m211[m[36m:[m    assert strong_count([1;31msearcher.search[m("banana walnuts", None)) == 1
+[35mtests/test_query.py[m[36m:[m[32m212[m[36m:[m    assert strong_count([1;31msearcher.search[m("banana giraffe", None)) == 0
+[35mtests/test_search_controls.py[m[36m:[m[32m130[m[36m:[m    inferred = [1;31msearcher.search[m("photos from July 2025", unit(7))
+[35mtests/test_search_controls.py[m[36m:[m[32m132[m[36m:[m    manual = [1;31msearcher.search[m("photos", unit(7), date_span=span)
+[35mtests/test_search_controls.py[m[36m:[m[32m136[m[36m:[m    assert len([1;31msearcher.search[m("from July 2025", None)) == 1
+[35mtests/test_search_controls.py[m[36m:[m[32m137[m[36m:[m    assert len([1;31msearcher.search[m("from July 2025", None, infer_date=False)) == 2
+[35mtests/test_selection.py[m[36m:[m[32m253[m[36m:[m        return [os.path.relpath(h.path, home) for h in [1;31msearcher.search[m("invoice", word_vector("invoice"), limit=5,

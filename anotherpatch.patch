@@ -1,0 +1,10 @@
+diff --git a/src/dowse/dates.py b/src/dowse/dates.py
+--- a/src/dowse/dates.py
++++ b/src/dowse/dates.py
+@@ -76,5 +76,5 @@ def taken(value: str | None) -> float | None:
+     """A photo's EXIF time, shared by inferred and manual date filters."""
+     try:
+         return datetime.strptime(value[:19], "%Y:%m:%d %H:%M:%S").timestamp() if value else None
+-    except (ValueError, TypeError):
++    except (ValueError, TypeError, OSError, OverflowError):
+         return None
